@@ -1,0 +1,35 @@
+#social-notification-item{display:flex;align-items:center}.social-notification-button{position:relative}.social-notification-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:12px;background:#cb2444;color:white;font:700 11px system-ui}.social-notifications{box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:85dvh;padding:22px;border:0;border-radius:17px;color:#20364c;background:white;box-shadow:0 20px 80px #152e4b55;font-family:inherit}.social-notifications::backdrop{background:#0d22366b;backdrop-filter:blur(3px)}.social-notifications>header{display:flex;align-items:center;justify-content:space-between;gap:12px}.social-notifications h2{font-size:22px;margin:0}.social-notification-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:12px 0}.social-notification{display:flex;align-items:flex-start;gap:11px;border:1px solid #e5ebf2;border-radius:10px;padding:13px 12px;margin:9px 0;color:#243f59;text-decoration:none}.social-notification:hover{background:#f2f7fd;color:#155e99}.social-notification-unread{background:#edf5ff;border-color:#cfe0f2}.social-notification-copy{display:flex;flex-direction:column;min-width:0;flex:1;font-size:13px;line-height:1.85}.social-notification-excerpt{font-size:12px;color:#657d93;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;margin-top:4px}.social-notification time{font:11px system-ui;color:#7a8fa1;margin-top:8px}.social-unread-dot{width:8px;height:8px;border-radius:50%;background:#1676c2;margin-top:8px;flex-shrink:0}#notification-more{display:flex;margin:16px auto 0}.social-notification-target{outline:2px solid #4a97d5!important;outline-offset:5px;background:#f0f7ff;border-radius:8px;scroll-margin:100px}.social-comment{scroll-margin:100px}#social-notification-toast{position:fixed;left:20px;bottom:24px;z-index:2000;display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid #cbdff2;border-radius:12px;box-shadow:0 8px 35px #173a5933;max-width:calc(100vw - 40px)}@media(max-width:600px){.social-notifications{padding:18px 14px}.social-notifications h2{font-size:20px}.social-notification{padding:12px 10px;gap:9px}#social-notification-toast{bottom:95px;left:14px;max-width:calc(100vw - 28px)}#social-notification-item{padding:5px 0}}
+
+/* OCDI mobile reading scale: shared across news, social, profile and chat. */
+@media(max-width:767px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ body{font-size:17px;line-height:1.9;}
+ h1,h2,h3,h4{overflow-wrap:anywhere;letter-spacing:normal;}
+ .section-heading h2,.article-reader h2{font-size:22px;line-height:1.8;}
+ .article-body,.article-body p,.article-body li,.article-body blockquote{font-size:18px;line-height:2;letter-spacing:normal;word-break:normal;overflow-wrap:anywhere;}
+ .article-body p{margin:0 0 1.3em;}
+ .article-body h2{font-size:23px;line-height:1.75;margin:1.4em 0 .8em;}
+ .article-body h3{font-size:21px;line-height:1.75;}
+ .article-body [lang=en],.article-body [lang=en] p,.article-body [lang=en] li{font-size:18px;line-height:1.75;}
+ .article-body [lang=en] h2{font-size:22px;line-height:1.45;}
+ .article-body figcaption{font-size:14px;line-height:1.9;margin:10px 0 20px;}
+ .meta,.meta time,.source-line,.breadcrumb,.statistics,.catalog-status{font-size:13px;line-height:1.8;}
+ .news-grid h3,.featured h3,.popular h3,.social-news-copy h3,.social-feed-head h3{font-size:19px;line-height:1.8;}
+ .news-grid p,.social-news-summary,.social-comment-body,.social-reply-body,.social-welcome p,.social-moderation-item p{font-size:17px;line-height:1.95;overflow-wrap:anywhere;}
+ .categories a,.social-news-tags a,.social-comment-meta,.social-comment-meta time,.social-notification-excerpt,.social-field-hint,.social-photo-field-hint{font-size:13px;line-height:1.8;}
+ .main-menu,.main-menu button,.main-menu a{font-size:16px;line-height:1.8;}
+ input,select,textarea,.social-auth input,.social-profile-form input,.social-profile-form textarea,.social-comment-form textarea,.social-reply-form textarea{font-size:16px;line-height:1.8;font-family:inherit;}
+ input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px;}
+ label,.social-auth label,.social-profile-form label,.social-comment-form label,.social-reply-form label{font-size:15px;line-height:1.8;}
+ .social-primary,.social-secondary,.social-text-button,.social-auth-tabs button,.social-nav-button,.social-reply-form button{font-size:16px;line-height:1.7;}
+ .social-auth-intro,.social-comment-empty,.social-comment-invite,.social-welcome h3,.social-inline-status{font-size:16px;line-height:1.9;}
+ .social-profile-header h3,.social-notifications h2{font-size:22px;line-height:1.7;}
+ .social-notification-copy{font-size:16px;line-height:1.85;}
+ .message .body,.message-text,.conversation-welcome{font-size:16px;line-height:1.9;overflow-wrap:anywhere;}
+ .message time,.connection,.inbox h2,.thread-heading button,.compose-actions small{font-size:13px;line-height:1.7;}
+ .search-widget,.archive-list,.category-list,footer{line-height:1.9;}
+}
+
+@media(max-width:767px){#search-input,#search-modal input,#ocdi-chat-panel textarea,.compose textarea{font-size:16px;line-height:1.8;}}
+
+@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}}

@@ -1,0 +1,29 @@
+/* OCDI mobile reading scale: shared across news, social, profile and chat. */
+@media(max-width:767px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ body{font-size:17px;line-height:1.9;}
+ h1,h2,h3,h4{overflow-wrap:anywhere;letter-spacing:normal;}
+ .section-heading h2,.article-reader h2{font-size:22px;line-height:1.8;}
+ .article-body,.article-body p,.article-body li,.article-body blockquote{font-size:18px;line-height:2;letter-spacing:normal;word-break:normal;overflow-wrap:anywhere;}
+ .article-body p{margin:0 0 1.3em;}
+ .article-body h2{font-size:23px;line-height:1.75;margin:1.4em 0 .8em;}
+ .article-body h3{font-size:21px;line-height:1.75;}
+ .article-body [lang=en],.article-body [lang=en] p,.article-body [lang=en] li{font-size:18px;line-height:1.75;}
+ .article-body [lang=en] h2{font-size:22px;line-height:1.45;}
+ .article-body figcaption{font-size:14px;line-height:1.9;margin:10px 0 20px;}
+ .meta,.meta time,.source-line,.breadcrumb,.statistics,.catalog-status{font-size:13px;line-height:1.8;}
+ .news-grid h3,.featured h3,.popular h3,.social-news-copy h3,.social-feed-head h3{font-size:19px;line-height:1.8;}
+ .news-grid p,.social-news-summary,.social-comment-body,.social-reply-body,.social-welcome p,.social-moderation-item p{font-size:17px;line-height:1.95;overflow-wrap:anywhere;}
+ .categories a,.social-news-tags a,.social-comment-meta,.social-comment-meta time,.social-notification-excerpt,.social-field-hint,.social-photo-field-hint{font-size:13px;line-height:1.8;}
+ .main-menu,.main-menu button,.main-menu a{font-size:16px;line-height:1.8;}
+ input,select,textarea,.social-auth input,.social-profile-form input,.social-profile-form textarea,.social-comment-form textarea,.social-reply-form textarea{font-size:16px;line-height:1.8;font-family:inherit;}
+ input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px;}
+ label,.social-auth label,.social-profile-form label,.social-comment-form label,.social-reply-form label{font-size:15px;line-height:1.8;}
+ .social-primary,.social-secondary,.social-text-button,.social-auth-tabs button,.social-nav-button,.social-reply-form button{font-size:16px;line-height:1.7;}
+ .social-auth-intro,.social-comment-empty,.social-comment-invite,.social-welcome h3,.social-inline-status{font-size:16px;line-height:1.9;}
+ .social-profile-header h3,.social-notifications h2{font-size:22px;line-height:1.7;}
+ .social-notification-copy{font-size:16px;line-height:1.85;}
+ .message .body,.message-text,.conversation-welcome{font-size:16px;line-height:1.9;overflow-wrap:anywhere;}
+ .message time,.connection,.inbox h2,.thread-heading button,.compose-actions small{font-size:13px;line-height:1.7;}
+ .search-widget,.archive-list,.category-list,footer{line-height:1.9;}
+}
