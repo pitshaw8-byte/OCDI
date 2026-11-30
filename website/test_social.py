@@ -21,6 +21,14 @@ class Client:
   if isinstance(payload,dict) and payload.get('csrf'):self.csrf=payload['csrf']
   return r.status,payload,dict(r.headers)
 class Tests(unittest.TestCase):
+ def test_four_character_passwords(self):
+  for i,value in enumerate(['1234','abcd','a1b2']):
+   client=Client();address='four-'+str(i)+'@example.invalid'
+   self.assertEqual(client.call('/api/social/signup',{'name':'Four Reader','email':address,'password':value})[0],201)
+   self.assertEqual(client.call('/api/social/logout',{})[0],200)
+   self.assertEqual(client.call('/api/social/login',{'email':address,'password':value})[0],200)
+  for value in ['','1','ab','123']:
+   self.assertEqual(Client().call('/api/social/signup',{'name':'Short Reader','email':'short-'+str(len(value))+'@example.invalid','password':value})[0],400)
  def test_accounts_feed_comments_security_and_moderation(self):
   a,b,guest,admin=Client(),Client(),Client(),Client();password='Isolated-passphrase-12345'
   self.assertEqual(guest.call('/api/social/session')[1]['user'],None)
@@ -28,7 +36,7 @@ class Tests(unittest.TestCase):
   self.assertEqual(guest.call('/api/social/comments',{'article':article,'body':'hello','requestId':secrets.token_urlsafe(16)})[0],401)
   self.assertEqual(a.call('/api/social/signup',{'name':'Reader A','email':'a@example.invalid','password':password},origin=False)[0],403)
   self.assertEqual(a.call('/api/social/signup',{'name':'Reader A','email':'invalid','password':password})[0],400)
-  self.assertEqual(a.call('/api/social/signup',{'name':'Reader A','email':'a@example.invalid','password':'short'})[0],400)
+  self.assertEqual(a.call('/api/social/signup',{'name':'Reader A','email':'a@example.invalid','password':'abc'})[0],400)
   status,user,headers=a.call('/api/social/signup',{'name':'Reader A','email':'A@EXAMPLE.INVALID','password':password});self.assertEqual(status,201);self.assertEqual(user['user']['email'],'a@example.invalid');self.assertIn('HttpOnly',headers['Set-Cookie']);self.assertIn('SameSite=Strict',headers['Set-Cookie']);self.assertNotIn('password',user['user'])
   self.assertEqual(b.call('/api/social/signup',{'name':'Reader A','email':'a@example.invalid','password':password})[0],409)
   self.assertEqual(b.call('/api/social/signup',{'name':'Reader B','email':'b@example.invalid','password':password})[0],201)
@@ -42,7 +50,7 @@ class Tests(unittest.TestCase):
   self.assertEqual(a.call('/api/social/session')[1]['user']['name'],'Updated Reader');self.assertEqual(b.call('/api/social/profile')[1]['user']['name'],'Reader B')
   self.assertEqual(a.call('/api/social/profile',{'name':'Reader A','bio':'မြန်မာ Profile <script>'})[0],200)
   self.assertEqual(a.call('/social/profile/')[0],200)
-  feed=a.call('/api/social/feed?per_page=2')[1];self.assertEqual(len(feed['posts']),2);self.assertEqual(feed['posts'][0]['id'],article);self.assertEqual(feed['total'],19588)
+  feed=a.call('/api/social/feed?per_page=2')[1];self.assertEqual(len(feed['posts']),2);self.assertEqual(feed['posts'][0]['id'],article);self.assertEqual(feed['total'],len(server.POSTS))
   self.assertEqual(a.call('/api/social/comments',{'article':article,'body':'hello','requestId':secrets.token_urlsafe(16)},csrf=False)[0],403)
   self.assertEqual(a.call('/api/social/comments',{'article':'nonexistent','body':'hello','requestId':secrets.token_urlsafe(16)})[0],404)
   self.assertEqual(a.call('/api/social/comments',{'article':article,'body':'x'*1501,'requestId':secrets.token_urlsafe(16)})[0],400)

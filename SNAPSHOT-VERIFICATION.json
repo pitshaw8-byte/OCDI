@@ -1,0 +1,9 @@
+{
+  "mediaFiles": 38281,
+  "mediaBytes": 16057629968,
+  "duplicateMediaPaths": 0,
+  "publicDataZipCRC": "passed",
+  "sourceCredentialFormatScan": "passed",
+  "privateRuntimeDatabases": "excluded",
+  "restoreChecksSHA256": true
+}
